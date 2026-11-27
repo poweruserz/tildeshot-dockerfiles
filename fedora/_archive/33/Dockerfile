@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM fedora:33
-MAINTAINER flameshot-org developers <info@flameshot.org>
+MAINTAINER Tildeshot developers
 
 # Fix missing locales
 ENV LC_ALL="C.UTF-8" LANG="C.UTF-8"

@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM fedora:43
-LABEL org.opencontainers.image.authors="flameshot-org developers <info@flameshot.org>"
+LABEL org.opencontainers.image.authors="Tildeshot developers"
 
 # Fix missing locales
 ENV LC_ALL="C.UTF-8" \

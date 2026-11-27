@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM alpine:3.23
-LABEL org.opencontainers.image.authors="flameshot-org developers <info@flameshot.org>"
+LABEL org.opencontainers.image.authors="Tildeshot developers"
 
 RUN set -x \
     && apk add --no-cache su-exec make git tar xz alpine-sdk sudo \

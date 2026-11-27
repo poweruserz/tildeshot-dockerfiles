@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM centos:8
-MAINTAINER flameshot-org developers <info@flameshot.org>
+MAINTAINER Tildeshot developers
 
 # CentOS Linux 8 reached End Of Life on December 31st, 2021. The mirror list
 # with http://mirrorlist.centos.org doesn't work for it. The base URL with

@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM centos:7
-MAINTAINER flameshot-org developers <info@flameshot.org>
+MAINTAINER Tildeshot developers
 
 ARG DEVTOOLSET=devtoolset-8
 ARG GIT=rh-git227

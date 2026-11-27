@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM opensuse/leap:15.6
-MAINTAINER flameshot-org developers <info@flameshot.org>
+MAINTAINER Tildeshot developers
 
 # Install base toolset
 RUN zypper install -y \

@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM quay.io/centos/centos:9
-LABEL org.opencontainers.image.authors="flameshot-org developers <info@flameshot.org>"
+LABEL org.opencontainers.image.authors="Tildeshot developers"
 
 # CentOS Linux 8 reached End Of Life on December 31st, 2021. The mirror list
 # with http://mirrorlist.centos.org doesn't work for it. The base URL with

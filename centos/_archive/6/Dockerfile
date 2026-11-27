@@ -1,5 +1,5 @@
 FROM centos:6
-MAINTAINER flameshot-org developers <info@flameshot.org>
+MAINTAINER Tildeshot developers
 
 # 'Vault' archives do not provide devtoolset-6 (see [1]), which
 # was used in this image before. So, let's use devtoolset-7.

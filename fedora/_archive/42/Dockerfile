@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM fedora:42
-LABEL maintainer="flameshot-org developers <info@flameshot.org>"
+LABEL maintainer="Tildeshot developers"
 
 # Fix missing locales
 ENV LC_ALL="C.UTF-8" \

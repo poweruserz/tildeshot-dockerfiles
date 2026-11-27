@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM alpine:3.19
-MAINTAINER flameshot-org developers <info@flameshot.org>
+MAINTAINER Tildeshot developers
 
 RUN set -x \
     && apk add --no-cache su-exec make git tar xz alpine-sdk sudo \

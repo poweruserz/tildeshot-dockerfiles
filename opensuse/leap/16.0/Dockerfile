@@ -1,5 +1,5 @@
 FROM --platform=$TARGETPLATFORM opensuse/leap:16.0
-LABEL org.opencontainers.image.authors="flameshot-org developers <info@flameshot.org>"
+LABEL org.opencontainers.image.authors="Tildeshot developers"
 
 # Install base toolset
 RUN zypper install -y \

@@ -9,6 +9,10 @@ on:
   repository_dispatch:
     types: centos-build
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
     name: Building centos docker images
@@ -36,10 +40,10 @@ jobs:
         id: prepare
         run: |
           DIST_NAME=${{ matrix.dist.name }}
-          USER_NAME=flameshot-org
+          USER_NAME=poweruserz
           REPO_NAME=ci-building
           IMAGE_NAME=${{ matrix.dist.os }}/${{ matrix.dist.symbol }}
-          REGISTRY_NAME=quay.io
+          REGISTRY_NAME=ghcr.io
           TAGS="${REGISTRY_NAME}/${USER_NAME}/${REPO_NAME}:${DIST_NAME}"
           echo "build_args=VERSION=${DIST_NAME}" >> $GITHUB_OUTPUT
           echo "image-name=${IMAGE_NAME}" >> $GITHUB_OUTPUT
@@ -48,13 +52,13 @@ jobs:
         uses: docker/setup-qemu-action@v4
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
-      - name: Login to DockerHub
+      - name: Login to GitHub Container Registry
         if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
-          registry: quay.io
-          username: ${{ secrets.QUAY_USERNAME }}
-          password: ${{ secrets.QUAY_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build
         uses: docker/build-push-action@v7
         with:
@@ -64,6 +68,7 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           build-args: ${{ steps.prepare.outputs.build_args }}
           tags: ${{ steps.prepare.outputs.tags }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
         env:
           DOCKER_BUILD_SUMMARY: false
           DOCKER_BUILD_RECORD_UPLOAD: false
